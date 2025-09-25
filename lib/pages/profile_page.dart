@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_diego_aquila/pages/login_page.dart';
+import 'package:flutter_application_diego_aquila/pages/projects_page.dart';
+
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
+  
+  get onPressed => null;
 
   @override
   Widget build(BuildContext context) {
@@ -12,6 +17,16 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black54),
+          onPressed: () {
+            // Voltar para ProjectsPage
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const ProjectsPage()),
+            );
+          },
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings, color: Colors.black54),
@@ -135,10 +150,14 @@ class ProfilePage extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          // Ação de logout
-                        },
-                        child: const Text('Logout', style: TextStyle(fontWeight: FontWeight.bold)),
-                      ),
+                        // Leva direto para a Home
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) => const LoginPage()),
+                        );
+                      },
+                      child: const Text('Logout', style: TextStyle(fontWeight: FontWeight.bold)),
+                    ),
                     ),
                   ],
                 ),
